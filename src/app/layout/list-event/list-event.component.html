@@ -1,0 +1,39 @@
+<section class="list-event">
+  <h1>Liste des événements</h1>
+
+  <div class="search-bar">
+    <label for="search">Rechercher un événement</label>
+    <input id="search" type="text" placeholder="Par titre ou lieu..." [(ngModel)]="searchTerm" />
+  </div>
+
+  <div class="cards">
+    @for (ev of filteredEvents; track ev.id) {
+      <article class="card">
+        <div class="card-image" [style.background-image]="'url(' + ev.imageUrl + ')'">
+          <div class="image-fade"></div>
+        </div>
+        <div class="card-body">
+          <h3>{{ ev.titre }}</h3>
+          <div class="meta">
+            <span>{{ ev.lieu }}</span>
+            <span>•</span>
+            <span>{{ ev.date | date:'MMM d, y' }}</span>
+          </div>
+          <p class="desc">{{ ev.description }}</p>
+          <div class="price">TND{{ ev.prix | number:'1.0-0' }}</div>
+          <div class="extras">
+            <span>Places disponibles : {{ ev.nbPlaces }}</span>
+          </div>
+          <div class="actions">
+            <button class="btn-like" (click)="like(ev)" [disabled]="isExpired(ev)">
+              👍 Like
+            </button>
+            <span class="likes">{{ ev.nbrLike }}</span>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+

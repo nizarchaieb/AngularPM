@@ -1,0 +1,39 @@
+/* Footer specific styles */
+.footer {
+  margin-top: auto;
+}
+
+.footer-brand strong {
+  color: #007bff;
+  font-size: 1.2rem;
+}
+
+.footer-brand p {
+  margin-top: 0.5rem;
+  line-height: 1.5;
+}
+
+.back-to-home {
+  color: #007bff !important;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.back-to-home:hover {
+  color: #0056b3 !important;
+  text-decoration: underline;
+}
+
+/* Additional responsive adjustments */
+@media (max-width: 768px) {
+  .footer-brand {
+    text-align: center;
+  }
+  
+  .footer-brand strong {
+    font-size: 1.1rem;
+  }
+}
+
+
