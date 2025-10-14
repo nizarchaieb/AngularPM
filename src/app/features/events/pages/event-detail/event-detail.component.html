@@ -1,0 +1,10 @@
+<section class="event-detail" *ngIf="event as e">
+  <h1>{{ e.titre }}</h1>
+  <img [src]="e.imageUrl" alt="{{ e.titre }}" class="cover" />
+  <p class="meta">{{ e.lieu }} • {{ e.date | date:'fullDate' }}</p>
+  <p>{{ e.description }}</p>
+  <p class="price">Prix: TND{{ e.prix | number:'1.0-0' }}</p>
+  <a routerLink="../">Retour</a>
+</section>
+
+
