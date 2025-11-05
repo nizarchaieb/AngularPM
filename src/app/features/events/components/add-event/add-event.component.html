@@ -1,0 +1,105 @@
+<div class="add-event-container">
+  <h2>Ajouter un événement</h2>
+  <form [formGroup]="eventForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="title">Titre</label>
+      <input 
+        type="text" 
+        id="title" 
+        formControlName="title" 
+        placeholder="Titre de l'événement"
+        [class.error]="eventForm.get('title')?.invalid && eventForm.get('title')?.touched"
+      >
+      <div class="error-message" *ngIf="getErrorMessage('title')">
+        {{ getErrorMessage('title') }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea 
+        id="description" 
+        formControlName="description" 
+        placeholder="Description de l'événement"
+        rows="4"
+        [class.error]="eventForm.get('description')?.invalid && eventForm.get('description')?.touched"
+      ></textarea>
+      <div class="error-message" *ngIf="getErrorMessage('description')">
+        {{ getErrorMessage('description') }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="date">Date de l'événement</label>
+      <input 
+        type="date" 
+        id="date" 
+        formControlName="date" 
+        placeholder="jj/mm/aaaa"
+        [class.error]="eventForm.get('date')?.invalid && eventForm.get('date')?.touched"
+      >
+      <div class="error-message" *ngIf="getErrorMessage('date')">
+        {{ getErrorMessage('date') }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="price">Prix</label>
+      <input 
+        type="text" 
+        id="price" 
+        formControlName="price" 
+        placeholder="Prix de l'événement"
+        [class.error]="eventForm.get('price')?.invalid && eventForm.get('price')?.touched"
+      >
+      <div class="error-message" *ngIf="getErrorMessage('price')">
+        {{ getErrorMessage('price') }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="nbPlaces">Nombre de places</label>
+      <input 
+        type="number" 
+        id="nbPlaces" 
+        formControlName="nbPlaces" 
+        placeholder="Nombre de places"
+        [class.error]="eventForm.get('nbPlaces')?.invalid && eventForm.get('nbPlaces')?.touched"
+      >
+      <div class="error-message" *ngIf="getErrorMessage('nbPlaces')">
+        {{ getErrorMessage('nbPlaces') }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="place">Lieu</label>
+      <input 
+        type="text" 
+        id="place" 
+        formControlName="place" 
+        placeholder="Lieu de l'événement"
+        [class.error]="eventForm.get('place')?.invalid && eventForm.get('place')?.touched"
+      >
+      <div class="error-message" *ngIf="getErrorMessage('place')">
+        {{ getErrorMessage('place') }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="imageUrl">URL de l'image</label>
+      <input 
+        type="text" 
+        id="imageUrl" 
+        formControlName="imageUrl" 
+        placeholder="URL de l'image (optionnel)"
+      >
+      <div class="error-message" *ngIf="getErrorMessage('imageUrl')">
+        {{ getErrorMessage('imageUrl') }}
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="eventForm.invalid" class="btn-submit">
+      Ajouter
+    </button>
+  </form>
+</div>
