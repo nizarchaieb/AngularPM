@@ -1,0 +1,68 @@
+<section class="add-event">
+  <h1>Proposer un événement</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="field">
+      <label for="titre">Titre</label>
+      <input id="titre" type="text" placeholder="Titre de l'événement" formControlName="titre" />
+      <div class="error" *ngIf="getControl('titre').touched && getControl('titre').invalid">
+        <span *ngIf="getControl('titre').errors?.['required']">Titre est obligatoire.</span>
+        <span *ngIf="getControl('titre').errors?.['minlength']">Minimum 5 caractères.</span>
+        <span *ngIf="getControl('titre').errors?.['pattern']">Seulement des lettres.</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="description">Description</label>
+      <textarea id="description" placeholder="Description de l'événement" formControlName="description"></textarea>
+      <div class="error" *ngIf="getControl('description').touched && getControl('description').invalid">
+        <span *ngIf="getControl('description').errors?.['required']">Description est obligatoire.</span>
+        <span *ngIf="getControl('description').errors?.['minlength']">Minimum 30 caractères.</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="date">Date de l'événement</label>
+      <input id="date" type="date" formControlName="date" />
+      <div class="error" *ngIf="getControl('date').touched && getControl('date').invalid">
+        <span *ngIf="getControl('date').errors?.['required']">Date obligatoire.</span>
+        <span *ngIf="getControl('date').errors?.['futureDateInvalid']">{{ getControl('date').errors?.['futureDateInvalid'] }}</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="prix">Prix</label>
+      <input id="prix" type="text" placeholder="Prix de l'événement" formControlName="prix" />
+      <div class="error" *ngIf="getControl('prix').touched && getControl('prix').invalid">
+        <span *ngIf="getControl('prix').errors?.['required']">Prix obligatoire.</span>
+        <span *ngIf="getControl('prix').errors?.['pattern']">Nombre valide (ex: 100 ou 99.9).</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="nbPlaces">Nombre de places</label>
+      <input id="nbPlaces" type="number" placeholder="Nombre de places" formControlName="nbPlaces" />
+      <div class="error" *ngIf="getControl('nbPlaces').touched && getControl('nbPlaces').invalid">
+        <span *ngIf="getControl('nbPlaces').errors?.['required']">Nombre de places obligatoire.</span>
+        <span *ngIf="getControl('nbPlaces').errors?.['pattern']">Entre 1 et 100.</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="lieu">Lieu</label>
+      <input id="lieu" type="text" placeholder="Lieu de l'événement" formControlName="lieu" />
+      <div class="error" *ngIf="getControl('lieu').touched && getControl('lieu').invalid">
+        <span *ngIf="getControl('lieu').errors?.['required']">Lieu obligatoire.</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="imageUrl">URL de l'image</label>
+      <input id="imageUrl" type="text" placeholder="URL de l'image (optionnelle)" formControlName="imageUrl" />
+    </div>
+
+    <button type="submit" [disabled]="form.invalid">Ajouter</button>
+  </form>
+</section>
+
+

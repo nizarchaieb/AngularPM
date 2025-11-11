@@ -1,0 +1,27 @@
+form {
+  display: grid;
+  gap: 12px;
+  max-width: 640px;
+}
+.field {
+  display: grid;
+  gap: 6px;
+}
+input, textarea, button {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+textarea {
+  min-height: 100px;
+}
+.error {
+  color: #b00020;
+  font-size: 0.85rem;
+}
+button[disabled] {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+

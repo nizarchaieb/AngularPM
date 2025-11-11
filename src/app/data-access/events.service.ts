@@ -42,8 +42,46 @@ export class EventsService {
     }
   ];
 
+  private readonly STORAGE_KEY = 'events_data';
+
+  constructor() {
+    const saved = localStorage.getItem(this.STORAGE_KEY);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved) as any[];
+        // revive dates
+        this.events = parsed.map(e => ({ ...e, date: new Date(e.date) }));
+      } catch {
+        // ignore broken localStorage
+      }
+    }
+  }
+
+  private persist(): void {
+    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.events));
+  }
+
   getAll(): Event[] {
     return this.events;
+  }
+
+  add(partial: Partial<Event>): Event {
+    const nextId = this.events.length ? Math.max(...this.events.map(e => e.id)) + 1 : 1;
+    const newEvent: Event = {
+      id: nextId,
+      titre: partial.titre ?? '',
+      description: partial.description ?? '',
+      date: partial.date ?? new Date(),
+      lieu: partial.lieu ?? '',
+      prix: partial.prix ?? 0,
+      organisateurId: 1,
+      imageUrl: partial.imageUrl ?? '',
+      nbPlaces: partial.nbPlaces ?? 0,
+      nbrLike: 0
+    };
+    this.events.push(newEvent);
+    this.persist();
+    return newEvent;
   }
 
   getById(id: number): Event | undefined {
@@ -54,8 +92,10 @@ export class EventsService {
     const e = this.getById(id);
     if (e) {
       e.nbrLike += 1;
+      this.persist();
     }
   }
 }
+
 
 

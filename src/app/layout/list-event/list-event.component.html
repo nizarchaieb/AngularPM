@@ -1,6 +1,10 @@
 <section class="list-event">
   <h1>Liste des événements</h1>
 
+  <div class="actions" style="margin-bottom: 1rem;">
+    <a class="btn-like" routerLink="/events/add">Proposer un nouvel événement</a>
+  </div>
+
   <div class="search-bar">
     <label for="search">Rechercher un événement</label>
     <input id="search" type="text" placeholder="Par titre ou lieu..." [(ngModel)]="searchTerm" />
